@@ -1,0 +1,51 @@
+{
+  "folder": "text-to-speech",
+  "title": "Text to speech",
+  "models": [
+    {
+      "id": "tts-kokoro",
+      "name": "Kokoro 82M (fast voices)",
+      "category": "tts",
+      "tier": "low",
+      "rank": 1,
+      "sizeGB": 0.36,
+      "backend": "py",
+      "task": "tts_kokoro",
+      "files": [
+        {
+          "repo": "hexgrad/Kokoro-82M",
+          "pattern": "{config.json,kokoro-v1_0.pth,voices/*.pt}",
+          "all": true,
+          "as": "dir"
+        }
+      ],
+      "vramGB": 1,
+      "ramGB": 4,
+      "folder": "text-to-speech",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    },
+    {
+      "id": "tts-qwen3-clone",
+      "name": "Qwen3-TTS 1.7B (voice cloning)",
+      "category": "tts",
+      "tier": "normal",
+      "rank": 2,
+      "sizeGB": 4.5,
+      "clone": true,
+      "backend": "py",
+      "task": "tts_qwen3",
+      "files": [
+        {
+          "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "pattern": "**",
+          "all": true,
+          "as": "dir"
+        }
+      ],
+      "vramGB": 6,
+      "ramGB": 12,
+      "folder": "text-to-speech",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    }
+  ]
+}

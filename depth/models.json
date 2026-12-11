@@ -1,0 +1,50 @@
+{
+  "folder": "depth",
+  "title": "Depth estimation",
+  "models": [
+    {
+      "id": "depth-da2-small",
+      "name": "Depth Anything V2 Small",
+      "category": "depth",
+      "tier": "low",
+      "rank": 1,
+      "sizeGB": 0.1,
+      "backend": "py",
+      "task": "depth",
+      "files": [
+        {
+          "repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "pattern": "**",
+          "all": true,
+          "as": "dir"
+        }
+      ],
+      "vramGB": 1,
+      "ramGB": 4,
+      "folder": "depth",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    },
+    {
+      "id": "depth-da2-base",
+      "name": "Depth Anything V2 Base",
+      "category": "depth",
+      "tier": "normal",
+      "rank": 2,
+      "sizeGB": 0.4,
+      "backend": "py",
+      "task": "depth",
+      "files": [
+        {
+          "repo": "depth-anything/Depth-Anything-V2-Base-hf",
+          "pattern": "**",
+          "all": true,
+          "as": "dir"
+        }
+      ],
+      "vramGB": 2,
+      "ramGB": 6,
+      "folder": "depth",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    }
+  ]
+}

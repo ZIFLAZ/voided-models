@@ -1,0 +1,58 @@
+{
+  "folder": "image-editing",
+  "title": "Image editing",
+  "models": [
+    {
+      "id": "image-flux3-klein",
+      "name": "FLUX 3 Image Klein + Heretic encoder (makes + edits images)",
+      "category": "image",
+      "tier": "normal",
+      "rank": 3,
+      "sizeGB": 7.5,
+      "backend": "sd",
+      "edit": true,
+      "sdArgs": [
+        "--diffusion-model",
+        "{model}",
+        "--llm",
+        "{encoder}",
+        "--llm_vision",
+        "{encoder_mmproj}",
+        "--vae",
+        "{vae}",
+        "--cfg-scale",
+        "1.0",
+        "--steps",
+        "16",
+        "--offload-to-cpu",
+        "--diffusion-fa"
+      ],
+      "files": [
+        {
+          "repo": "unsloth/flux-3-image-klein-GGUF",
+          "file": "flux-3-image-klein-Q4_K_M.gguf",
+          "as": "model"
+        },
+        {
+          "repo": "pottokao/FLUX.3-Klein-Text-Encoder-Heretic-DHQ-GGUF",
+          "file": "flux3-klein-te-heretic-dhq-Q4_K_M.gguf",
+          "as": "encoder"
+        },
+        {
+          "repo": "pottokao/FLUX.3-Klein-Text-Encoder-Heretic-DHQ-GGUF",
+          "file": "mmproj-flux3-klein-te-heretic-dhq-f16.gguf",
+          "as": "encoder_mmproj"
+        },
+        {
+          "repo": "black-forest-labs/flux-3-image-klein-comfy",
+          "pattern": "**/*vae*.safetensors",
+          "as": "vae"
+        }
+      ],
+      "vramGB": 8,
+      "ramGB": 16,
+      "folder": "image-generation",
+      "uncensored": "uncensored (Heretic text encoder)"
+    }
+  ]
+}

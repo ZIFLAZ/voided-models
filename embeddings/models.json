@@ -1,0 +1,26 @@
+{
+  "folder": "embeddings",
+  "title": "Embeddings",
+  "models": [
+    {
+      "id": "embed-gemma2",
+      "name": "EmbeddingGemma 2",
+      "category": "embed",
+      "tier": "low",
+      "rank": 1,
+      "sizeGB": 0.6,
+      "backend": "llama-embed",
+      "files": [
+        {
+          "repo": "unsloth/embeddinggemma-2-GGUF",
+          "pattern": "*Q8_0*.gguf",
+          "as": "model"
+        }
+      ],
+      "vramGB": 0,
+      "ramGB": 2,
+      "folder": "embeddings",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    }
+  ]
+}

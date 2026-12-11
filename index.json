@@ -1,0 +1,86 @@
+{
+  "catalog": "models.json",
+  "updated": "2026-12-11",
+  "folders": [
+    {
+      "folder": "text",
+      "title": "Text / chat",
+      "count": 5
+    },
+    {
+      "folder": "code",
+      "title": "Code",
+      "count": 2
+    },
+    {
+      "folder": "vision",
+      "title": "Vision (image understanding)",
+      "count": 3
+    },
+    {
+      "folder": "embeddings",
+      "title": "Embeddings",
+      "count": 1
+    },
+    {
+      "folder": "image-generation",
+      "title": "Image generation",
+      "count": 3
+    },
+    {
+      "folder": "image-editing",
+      "title": "Image editing",
+      "count": 1
+    },
+    {
+      "folder": "video",
+      "title": "Video",
+      "count": 3
+    },
+    {
+      "folder": "speech-to-text",
+      "title": "Speech to text",
+      "count": 2
+    },
+    {
+      "folder": "text-to-speech",
+      "title": "Text to speech",
+      "count": 2
+    },
+    {
+      "folder": "music",
+      "title": "Music / audio",
+      "count": 1
+    },
+    {
+      "folder": "segmentation",
+      "title": "Segmentation",
+      "count": 2
+    },
+    {
+      "folder": "background-removal",
+      "title": "Background removal",
+      "count": 1
+    },
+    {
+      "folder": "depth",
+      "title": "Depth estimation",
+      "count": 2
+    },
+    {
+      "folder": "object-detection",
+      "title": "Object detection",
+      "count": 1
+    },
+    {
+      "folder": "upscaling",
+      "title": "Upscaling",
+      "count": 1
+    },
+    {
+      "folder": "3d",
+      "title": "3D",
+      "count": 1
+    }
+  ]
+}

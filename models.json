@@ -1,0 +1,823 @@
+{
+  "_note": "Voided model catalog. tiers: low < normal < high < max (each tier includes the ones below). files: {repo,file} exact, {repo,pattern} glob (first match unless all:true), or {url,file}. 'as' names the role a file plays for its backend. sizeGB is an estimate; the app reads real sizes from Hugging Face before downloading. vramGB = GPU memory for good speed; ramGB = system RAM needed. folder = which folder of the voided-models repo lists it.",
+  "tiers": {
+    "low": "Light set. Fast, smaller models.",
+    "normal": "Recommended for 8 GB VRAM + 16 GB RAM (preinstalled).",
+    "high": "Bigger models. Run slower with CPU offload.",
+    "max": "Everything, including models far too big for this PC to run well. Download only if you really want them."
+  },
+  "categories": {
+    "chat": "Chat + vision",
+    "embed": "Embeddings (document search)",
+    "image": "Image generation + editing",
+    "video": "Video generation",
+    "stt": "Speech to text",
+    "tts": "Text to speech",
+    "music": "Music / audio generation",
+    "segment": "Image segmentation",
+    "bgremove": "Background removal",
+    "depth": "Depth estimation",
+    "detect": "Object detection",
+    "upscale": "Image upscaling",
+    "3d": "Image to 3D"
+  },
+  "models": [
+    {
+      "id": "chat-qwen35-9b",
+      "name": "Qwen3.5 9B abliterated (Huihui)",
+      "category": "chat",
+      "tier": "low",
+      "rank": 1,
+      "sizeGB": 6.25,
+      "backend": "llama",
+      "vision": true,
+      "ctx": 16384,
+      "files": [
+        {
+          "repo": "mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF",
+          "file": "Huihui-Qwen3.5-9B-abliterated.Q4_K_M.gguf",
+          "as": "model"
+        },
+        {
+          "repo": "mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF",
+          "file": "Huihui-Qwen3.5-9B-abliterated.mmproj-Q8_0.gguf",
+          "as": "mmproj"
+        }
+      ],
+      "vramGB": 7,
+      "ramGB": 8,
+      "folder": "text",
+      "uncensored": "uncensored (abliterated)"
+    },
+    {
+      "id": "chat-gemma4-12b",
+      "name": "Gemma 4 12B abliterated (Huihui)",
+      "category": "chat",
+      "tier": "normal",
+      "rank": 2,
+      "sizeGB": 7.56,
+      "backend": "llama",
+      "vision": true,
+      "ctx": 12288,
+      "files": [
+        {
+          "repo": "huihui-ai/Huihui-gemma-4-12B-it-qat-q4_0-unquantized-abliterated-GGUF",
+          "file": "Huihui-gemma-4-12B-it-qat-q4_0-unquantized-abliterated-Q4_K.gguf",
+          "as": "model"
+        },
+        {
+          "repo": "huihui-ai/Huihui-gemma-4-12B-it-qat-q4_0-unquantized-abliterated-GGUF",
+          "file": "mmproj-model-bf16.gguf",
+          "as": "mmproj"
+        }
+      ],
+      "vramGB": 8,
+      "ramGB": 12,
+      "folder": "text",
+      "uncensored": "uncensored (abliterated)"
+    },
+    {
+      "id": "chat-qwen38-27b",
+      "name": "Qwen3.8 27B abliterated (Huihui) - slow, offloads to RAM",
+      "category": "chat",
+      "tier": "high",
+      "rank": 3,
+      "sizeGB": 17.7,
+      "backend": "llama",
+      "vision": true,
+      "ctx": 8192,
+      "files": [
+        {
+          "repo": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+          "pattern": "*Q4_K*.gguf",
+          "exclude": "*mmproj*",
+          "as": "model"
+        },
+        {
+          "repo": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+          "pattern": "*mmproj*.gguf",
+          "as": "mmproj"
+        }
+      ],
+      "vramGB": 8,
+      "ramGB": 24,
+      "folder": "text",
+      "uncensored": "uncensored (abliterated)"
+    },
+    {
+      "id": "chat-qwen4-35b-a3b",
+      "name": "Qwen4 35B-A3B abliterated (Huihui) - needs 48 GB+ RAM",
+      "category": "chat",
+      "tier": "max",
+      "rank": 4,
+      "sizeGB": 36.93,
+      "backend": "llama",
+      "vision": false,
+      "ctx": 8192,
+      "extraArgs": [
+        "--n-cpu-moe",
+        "99"
+      ],
+      "files": [
+        {
+          "repo": "mradermacher/Huihui-Qwen4-35B-A3B-abliterated-i1-GGUF",
+          "file": "Huihui-Qwen4-35B-A3B-abliterated.i1-Q4_K_M.gguf",
+          "as": "model"
+        }
+      ],
+      "vramGB": 8,
+      "ramGB": 48,
+      "folder": "text",
+      "uncensored": "uncensored (abliterated)"
+    },
+    {
+      "id": "chat-gemma4-31b",
+      "name": "Gemma 4 31B Heretic - needs 32 GB+ RAM",
+      "category": "chat",
+      "tier": "max",
+      "rank": 5,
+      "sizeGB": 17.5,
+      "backend": "llama",
+      "vision": false,
+      "ctx": 8192,
+      "files": [
+        {
+          "repo": "Stabhappy/gemma-4-31B-it-heretic-Gguf",
+          "pattern": "*Q4_K_M*.gguf",
+          "exclude": "*mmproj*",
+          "as": "model"
+        }
+      ],
+      "vramGB": 8,
+      "ramGB": 32,
+      "folder": "text",
+      "uncensored": "uncensored (Heretic)"
+    },
+    {
+      "id": "code-qwen25-coder-7b",
+      "name": "Qwen2.5 Coder 7B abliterated (coding)",
+      "category": "chat",
+      "code": true,
+      "tier": "normal",
+      "rank": 0.5,
+      "sizeGB": 4.68,
+      "backend": "llama",
+      "vision": false,
+      "ctx": 16384,
+      "vramGB": 7,
+      "ramGB": 8,
+      "folder": "code",
+      "files": [
+        {
+          "repo": "bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF",
+          "pattern": "*Q4_K_M.gguf",
+          "as": "model"
+        }
+      ],
+      "uncensored": "uncensored (abliterated)"
+    },
+    {
+      "id": "code-qwen25-coder-14b",
+      "name": "Qwen2.5 Coder 14B abliterated (coding, offloads)",
+      "category": "chat",
+      "code": true,
+      "tier": "high",
+      "rank": 0.6,
+      "sizeGB": 8.99,
+      "backend": "llama",
+      "vision": false,
+      "ctx": 12288,
+      "vramGB": 8,
+      "ramGB": 16,
+      "folder": "code",
+      "files": [
+        {
+          "repo": "bartowski/Qwen2.5-Coder-14B-Instruct-abliterated-GGUF",
+          "pattern": "*Q4_K_M.gguf",
+          "as": "model"
+        }
+      ],
+      "uncensored": "uncensored (abliterated)"
+    },
+    {
+      "id": "embed-gemma2",
+      "name": "EmbeddingGemma 2",
+      "category": "embed",
+      "tier": "low",
+      "rank": 1,
+      "sizeGB": 0.6,
+      "backend": "llama-embed",
+      "files": [
+        {
+          "repo": "unsloth/embeddinggemma-2-GGUF",
+          "pattern": "*Q8_0*.gguf",
+          "as": "model"
+        }
+      ],
+      "vramGB": 0,
+      "ramGB": 2,
+      "folder": "embeddings",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    },
+    {
+      "id": "image-zimage-turbo",
+      "name": "Z-Image Turbo + Heretic encoder",
+      "category": "image",
+      "tier": "low",
+      "rank": 1,
+      "sizeGB": 6.5,
+      "backend": "sd",
+      "edit": false,
+      "sdArgs": [
+        "--diffusion-model",
+        "{model}",
+        "--llm",
+        "{encoder}",
+        "--vae",
+        "{vae}",
+        "--cfg-scale",
+        "1.0",
+        "--steps",
+        "8",
+        "--offload-to-cpu",
+        "--diffusion-fa"
+      ],
+      "files": [
+        {
+          "repo": "unsloth/Z-Image-Turbo-GGUF",
+          "file": "z-image-turbo-Q4_K_M.gguf",
+          "as": "model"
+        },
+        {
+          "repo": "DreamFast/qwen3-4b-heretic",
+          "pattern": "*Q4_K_M*.gguf",
+          "as": "encoder"
+        },
+        {
+          "shared": "vae-flux1",
+          "as": "vae"
+        }
+      ],
+      "vramGB": 6,
+      "ramGB": 12,
+      "folder": "image-generation",
+      "uncensored": "uncensored (Heretic text encoder)"
+    },
+    {
+      "id": "image-flux3-klein",
+      "name": "FLUX 3 Image Klein + Heretic encoder (makes + edits images)",
+      "category": "image",
+      "tier": "normal",
+      "rank": 3,
+      "sizeGB": 7.5,
+      "backend": "sd",
+      "edit": true,
+      "sdArgs": [
+        "--diffusion-model",
+        "{model}",
+        "--llm",
+        "{encoder}",
+        "--llm_vision",
+        "{encoder_mmproj}",
+        "--vae",
+        "{vae}",
+        "--cfg-scale",
+        "1.0",
+        "--steps",
+        "16",
+        "--offload-to-cpu",
+        "--diffusion-fa"
+      ],
+      "files": [
+        {
+          "repo": "unsloth/flux-3-image-klein-GGUF",
+          "file": "flux-3-image-klein-Q4_K_M.gguf",
+          "as": "model"
+        },
+        {
+          "repo": "pottokao/FLUX.3-Klein-Text-Encoder-Heretic-DHQ-GGUF",
+          "file": "flux3-klein-te-heretic-dhq-Q4_K_M.gguf",
+          "as": "encoder"
+        },
+        {
+          "repo": "pottokao/FLUX.3-Klein-Text-Encoder-Heretic-DHQ-GGUF",
+          "file": "mmproj-flux3-klein-te-heretic-dhq-f16.gguf",
+          "as": "encoder_mmproj"
+        },
+        {
+          "repo": "black-forest-labs/flux-3-image-klein-comfy",
+          "pattern": "**/*vae*.safetensors",
+          "as": "vae"
+        }
+      ],
+      "vramGB": 8,
+      "ramGB": 16,
+      "folder": "image-generation",
+      "uncensored": "uncensored (Heretic text encoder)"
+    },
+    {
+      "id": "image-chroma1-hd",
+      "name": "Chroma1-HD (fully unfiltered base)",
+      "category": "image",
+      "tier": "normal",
+      "rank": 2,
+      "sizeGB": 9.3,
+      "backend": "sd",
+      "edit": false,
+      "sdArgs": [
+        "--diffusion-model",
+        "{model}",
+        "--t5xxl",
+        "{encoder}",
+        "--vae",
+        "{vae}",
+        "--cfg-scale",
+        "4.0",
+        "--steps",
+        "26",
+        "--chroma-disable-dit-mask",
+        "--offload-to-cpu",
+        "--diffusion-fa"
+      ],
+      "files": [
+        {
+          "repo": "silveroxides/Chroma1-HD-GGUF",
+          "file": "Chroma1-HD-Q4_K_M.gguf",
+          "as": "model"
+        },
+        {
+          "repo": "city96/t5-v1_1-xxl-encoder-gguf",
+          "pattern": "*Q5_K_M*.gguf",
+          "as": "encoder"
+        },
+        {
+          "shared": "vae-flux1",
+          "as": "vae"
+        }
+      ],
+      "vramGB": 8,
+      "ramGB": 16,
+      "folder": "image-generation",
+      "uncensored": "unfiltered base (trained without NSFW filter)"
+    },
+    {
+      "id": "video-wan22-5b",
+      "name": "Wan 2.2 TI2V 5B (text or image to video)",
+      "category": "video",
+      "tier": "normal",
+      "rank": 1,
+      "sizeGB": 12.9,
+      "backend": "sd",
+      "i2v": true,
+      "sdArgs": [
+        "-M",
+        "vid_gen",
+        "--diffusion-model",
+        "{model}",
+        "--t5xxl",
+        "{encoder}",
+        "--vae",
+        "{vae}",
+        "--cfg-scale",
+        "5.0",
+        "--sampling-method",
+        "euler",
+        "--flow-shift",
+        "5.0",
+        "--offload-to-cpu",
+        "--diffusion-fa",
+        "--vae-tiling"
+      ],
+      "files": [
+        {
+          "repo": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+          "file": "Wan2.2-TI2V-5B-Q8_0.gguf",
+          "as": "model"
+        },
+        {
+          "repo": "city96/umt5-xxl-encoder-gguf",
+          "pattern": "*Q8_0*.gguf",
+          "as": "encoder"
+        },
+        {
+          "repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+          "file": "split_files/vae/wan2.2_vae.safetensors",
+          "as": "vae"
+        }
+      ],
+      "vramGB": 8,
+      "ramGB": 16,
+      "folder": "video",
+      "uncensored": "no refusals (open base; limited NSFW training)"
+    },
+    {
+      "id": "video-wan22-i2v-14b",
+      "name": "Wan 2.2 14B image-to-video (slow, 10+ min/clip)",
+      "category": "video",
+      "tier": "high",
+      "rank": 2,
+      "sizeGB": 25.5,
+      "backend": "sd",
+      "i2v": true,
+      "i2vOnly": true,
+      "sdArgs": [
+        "-M",
+        "vid_gen",
+        "--diffusion-model",
+        "{model}",
+        "--high-noise-diffusion-model",
+        "{model_high}",
+        "--t5xxl",
+        "{encoder}",
+        "--vae",
+        "{vae}",
+        "--cfg-scale",
+        "3.5",
+        "--high-noise-cfg-scale",
+        "3.5",
+        "--sampling-method",
+        "euler",
+        "--flow-shift",
+        "3.0",
+        "--offload-to-cpu",
+        "--diffusion-fa",
+        "--vae-tiling"
+      ],
+      "files": [
+        {
+          "repo": "QuantStack/Wan2.2-I2V-A14B-GGUF",
+          "pattern": "LowNoise/*Q4_K_M*.gguf",
+          "as": "model"
+        },
+        {
+          "repo": "QuantStack/Wan2.2-I2V-A14B-GGUF",
+          "pattern": "HighNoise/*Q4_K_M*.gguf",
+          "as": "model_high"
+        },
+        {
+          "repo": "city96/umt5-xxl-encoder-gguf",
+          "pattern": "*Q8_0*.gguf",
+          "as": "encoder"
+        },
+        {
+          "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+          "file": "split_files/vae/wan_2.1_vae.safetensors",
+          "as": "vae"
+        }
+      ],
+      "vramGB": 8,
+      "ramGB": 32,
+      "folder": "video",
+      "uncensored": "no refusals (open base; limited NSFW training)"
+    },
+    {
+      "id": "video-wan22-t2v-14b",
+      "name": "Wan 2.2 14B text-to-video (very slow)",
+      "category": "video",
+      "tier": "max",
+      "rank": 3,
+      "sizeGB": 25.5,
+      "backend": "sd",
+      "i2v": false,
+      "sdArgs": [
+        "-M",
+        "vid_gen",
+        "--diffusion-model",
+        "{model}",
+        "--high-noise-diffusion-model",
+        "{model_high}",
+        "--t5xxl",
+        "{encoder}",
+        "--vae",
+        "{vae}",
+        "--cfg-scale",
+        "3.5",
+        "--high-noise-cfg-scale",
+        "3.5",
+        "--sampling-method",
+        "euler",
+        "--flow-shift",
+        "3.0",
+        "--offload-to-cpu",
+        "--diffusion-fa",
+        "--vae-tiling"
+      ],
+      "files": [
+        {
+          "repo": "QuantStack/Wan2.2-T2V-A14B-GGUF",
+          "pattern": "LowNoise/*Q4_K_M*.gguf",
+          "as": "model"
+        },
+        {
+          "repo": "QuantStack/Wan2.2-T2V-A14B-GGUF",
+          "pattern": "HighNoise/*Q4_K_M*.gguf",
+          "as": "model_high"
+        },
+        {
+          "repo": "city96/umt5-xxl-encoder-gguf",
+          "pattern": "*Q8_0*.gguf",
+          "as": "encoder"
+        },
+        {
+          "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+          "file": "split_files/vae/wan_2.1_vae.safetensors",
+          "as": "vae"
+        }
+      ],
+      "vramGB": 8,
+      "ramGB": 32,
+      "folder": "video",
+      "uncensored": "no refusals (open base; limited NSFW training)"
+    },
+    {
+      "id": "stt-whisper-turbo-q5",
+      "name": "Whisper large-v3 turbo (q5, small)",
+      "category": "stt",
+      "tier": "low",
+      "rank": 1,
+      "sizeGB": 0.57,
+      "backend": "whisper",
+      "files": [
+        {
+          "repo": "ggerganov/whisper.cpp",
+          "file": "ggml-large-v3-turbo-q5_0.bin",
+          "as": "model"
+        }
+      ],
+      "vramGB": 2,
+      "ramGB": 4,
+      "folder": "speech-to-text",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    },
+    {
+      "id": "stt-whisper-turbo",
+      "name": "Whisper large-v3 turbo (full)",
+      "category": "stt",
+      "tier": "normal",
+      "rank": 2,
+      "sizeGB": 1.62,
+      "backend": "whisper",
+      "files": [
+        {
+          "repo": "ggerganov/whisper.cpp",
+          "file": "ggml-large-v3-turbo.bin",
+          "as": "model"
+        }
+      ],
+      "vramGB": 3,
+      "ramGB": 6,
+      "folder": "speech-to-text",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    },
+    {
+      "id": "tts-kokoro",
+      "name": "Kokoro 82M (fast voices)",
+      "category": "tts",
+      "tier": "low",
+      "rank": 1,
+      "sizeGB": 0.36,
+      "backend": "py",
+      "task": "tts_kokoro",
+      "files": [
+        {
+          "repo": "hexgrad/Kokoro-82M",
+          "pattern": "{config.json,kokoro-v1_0.pth,voices/*.pt}",
+          "all": true,
+          "as": "dir"
+        }
+      ],
+      "vramGB": 1,
+      "ramGB": 4,
+      "folder": "text-to-speech",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    },
+    {
+      "id": "tts-qwen3-clone",
+      "name": "Qwen3-TTS 1.7B (voice cloning)",
+      "category": "tts",
+      "tier": "normal",
+      "rank": 2,
+      "sizeGB": 4.5,
+      "clone": true,
+      "backend": "py",
+      "task": "tts_qwen3",
+      "files": [
+        {
+          "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+          "pattern": "**",
+          "all": true,
+          "as": "dir"
+        }
+      ],
+      "vramGB": 6,
+      "ramGB": 12,
+      "folder": "text-to-speech",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    },
+    {
+      "id": "music-acestep15",
+      "name": "ACE-Step 1.5 (songs with lyrics)",
+      "category": "music",
+      "tier": "normal",
+      "rank": 1,
+      "sizeGB": 9.0,
+      "backend": "py",
+      "task": "music_acestep",
+      "files": [
+        {
+          "repo": "ACE-Step/Ace-Step1.5",
+          "pattern": "**",
+          "all": true,
+          "as": "dir"
+        }
+      ],
+      "vramGB": 6,
+      "ramGB": 16,
+      "folder": "music",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    },
+    {
+      "id": "segment-sam21",
+      "name": "SAM 2.1 large",
+      "category": "segment",
+      "tier": "low",
+      "rank": 1,
+      "sizeGB": 0.9,
+      "backend": "py",
+      "task": "segment_sam2",
+      "files": [
+        {
+          "repo": "facebook/sam2.1-hiera-large",
+          "pattern": "**",
+          "all": true,
+          "as": "dir"
+        }
+      ],
+      "vramGB": 3,
+      "ramGB": 8,
+      "folder": "segmentation",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    },
+    {
+      "id": "segment-sam3",
+      "name": "SAM 3 (segment by text, needs free HF access form + token)",
+      "category": "segment",
+      "tier": "high",
+      "rank": 2,
+      "sizeGB": 3.5,
+      "gated": true,
+      "backend": "py",
+      "task": "segment_sam3",
+      "files": [
+        {
+          "repo": "facebook/sam3",
+          "pattern": "**",
+          "all": true,
+          "as": "dir"
+        }
+      ],
+      "vramGB": 4,
+      "ramGB": 8,
+      "folder": "segmentation",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    },
+    {
+      "id": "bgremove-birefnet",
+      "name": "BiRefNet background removal",
+      "category": "bgremove",
+      "tier": "normal",
+      "rank": 1,
+      "sizeGB": 0.9,
+      "backend": "py",
+      "task": "bgremove_birefnet",
+      "files": [
+        {
+          "repo": "ZhengPeng7/BiRefNet",
+          "pattern": "**",
+          "all": true,
+          "as": "dir"
+        }
+      ],
+      "vramGB": 3,
+      "ramGB": 8,
+      "folder": "background-removal",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    },
+    {
+      "id": "depth-da2-small",
+      "name": "Depth Anything V2 Small",
+      "category": "depth",
+      "tier": "low",
+      "rank": 1,
+      "sizeGB": 0.1,
+      "backend": "py",
+      "task": "depth",
+      "files": [
+        {
+          "repo": "depth-anything/Depth-Anything-V2-Small-hf",
+          "pattern": "**",
+          "all": true,
+          "as": "dir"
+        }
+      ],
+      "vramGB": 1,
+      "ramGB": 4,
+      "folder": "depth",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    },
+    {
+      "id": "depth-da2-base",
+      "name": "Depth Anything V2 Base",
+      "category": "depth",
+      "tier": "normal",
+      "rank": 2,
+      "sizeGB": 0.4,
+      "backend": "py",
+      "task": "depth",
+      "files": [
+        {
+          "repo": "depth-anything/Depth-Anything-V2-Base-hf",
+          "pattern": "**",
+          "all": true,
+          "as": "dir"
+        }
+      ],
+      "vramGB": 2,
+      "ramGB": 6,
+      "folder": "depth",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    },
+    {
+      "id": "detect-yolo26m",
+      "name": "YOLO26 medium",
+      "category": "detect",
+      "tier": "low",
+      "rank": 1,
+      "sizeGB": 0.05,
+      "backend": "py",
+      "task": "detect_yolo",
+      "files": [
+        {
+          "repo": "Ultralytics/YOLO26",
+          "pattern": "*26m.pt",
+          "as": "model"
+        }
+      ],
+      "vramGB": 1,
+      "ramGB": 4,
+      "folder": "object-detection",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    },
+    {
+      "id": "upscale-realesrgan",
+      "name": "Real-ESRGAN x4",
+      "category": "upscale",
+      "tier": "low",
+      "rank": 1,
+      "sizeGB": 0.07,
+      "backend": "py",
+      "task": "upscale",
+      "files": [
+        {
+          "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth",
+          "file": "RealESRGAN_x4plus.pth",
+          "as": "model"
+        }
+      ],
+      "vramGB": 2,
+      "ramGB": 6,
+      "folder": "upscaling",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    },
+    {
+      "id": "3d-trellis2",
+      "name": "TRELLIS.2 4B image-to-3D (experimental, may not fit 8 GB VRAM)",
+      "category": "3d",
+      "tier": "max",
+      "rank": 1,
+      "sizeGB": 16.24,
+      "backend": "py",
+      "task": "image_to_3d",
+      "files": [
+        {
+          "repo": "microsoft/TRELLIS.2-4B",
+          "pattern": "**",
+          "all": true,
+          "as": "dir"
+        }
+      ],
+      "vramGB": 16,
+      "ramGB": 32,
+      "folder": "3d",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    }
+  ],
+  "shared": {
+    "vae-flux1": {
+      "repo": "Comfy-Org/Lumina_Image_2.0_Repackaged",
+      "file": "split_files/vae/ae.safetensors",
+      "sizeGB": 0.33
+    }
+  },
+  "updated": "2026-12-11"
+}

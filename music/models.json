@@ -1,0 +1,28 @@
+{
+  "folder": "music",
+  "title": "Music / audio",
+  "models": [
+    {
+      "id": "music-acestep15",
+      "name": "ACE-Step 1.5 (songs with lyrics)",
+      "category": "music",
+      "tier": "normal",
+      "rank": 1,
+      "sizeGB": 9.0,
+      "backend": "py",
+      "task": "music_acestep",
+      "files": [
+        {
+          "repo": "ACE-Step/Ace-Step1.5",
+          "pattern": "**",
+          "all": true,
+          "as": "dir"
+        }
+      ],
+      "vramGB": 6,
+      "ramGB": 16,
+      "folder": "music",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    }
+  ]
+}

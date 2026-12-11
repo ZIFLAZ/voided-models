@@ -1,0 +1,175 @@
+{
+  "folder": "video",
+  "title": "Video",
+  "models": [
+    {
+      "id": "video-wan22-5b",
+      "name": "Wan 2.2 TI2V 5B (text or image to video)",
+      "category": "video",
+      "tier": "normal",
+      "rank": 1,
+      "sizeGB": 12.9,
+      "backend": "sd",
+      "i2v": true,
+      "sdArgs": [
+        "-M",
+        "vid_gen",
+        "--diffusion-model",
+        "{model}",
+        "--t5xxl",
+        "{encoder}",
+        "--vae",
+        "{vae}",
+        "--cfg-scale",
+        "5.0",
+        "--sampling-method",
+        "euler",
+        "--flow-shift",
+        "5.0",
+        "--offload-to-cpu",
+        "--diffusion-fa",
+        "--vae-tiling"
+      ],
+      "files": [
+        {
+          "repo": "QuantStack/Wan2.2-TI2V-5B-GGUF",
+          "file": "Wan2.2-TI2V-5B-Q8_0.gguf",
+          "as": "model"
+        },
+        {
+          "repo": "city96/umt5-xxl-encoder-gguf",
+          "pattern": "*Q8_0*.gguf",
+          "as": "encoder"
+        },
+        {
+          "repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+          "file": "split_files/vae/wan2.2_vae.safetensors",
+          "as": "vae"
+        }
+      ],
+      "vramGB": 8,
+      "ramGB": 16,
+      "folder": "video",
+      "uncensored": "no refusals (open base; limited NSFW training)"
+    },
+    {
+      "id": "video-wan22-i2v-14b",
+      "name": "Wan 2.2 14B image-to-video (slow, 10+ min/clip)",
+      "category": "video",
+      "tier": "high",
+      "rank": 2,
+      "sizeGB": 25.5,
+      "backend": "sd",
+      "i2v": true,
+      "i2vOnly": true,
+      "sdArgs": [
+        "-M",
+        "vid_gen",
+        "--diffusion-model",
+        "{model}",
+        "--high-noise-diffusion-model",
+        "{model_high}",
+        "--t5xxl",
+        "{encoder}",
+        "--vae",
+        "{vae}",
+        "--cfg-scale",
+        "3.5",
+        "--high-noise-cfg-scale",
+        "3.5",
+        "--sampling-method",
+        "euler",
+        "--flow-shift",
+        "3.0",
+        "--offload-to-cpu",
+        "--diffusion-fa",
+        "--vae-tiling"
+      ],
+      "files": [
+        {
+          "repo": "QuantStack/Wan2.2-I2V-A14B-GGUF",
+          "pattern": "LowNoise/*Q4_K_M*.gguf",
+          "as": "model"
+        },
+        {
+          "repo": "QuantStack/Wan2.2-I2V-A14B-GGUF",
+          "pattern": "HighNoise/*Q4_K_M*.gguf",
+          "as": "model_high"
+        },
+        {
+          "repo": "city96/umt5-xxl-encoder-gguf",
+          "pattern": "*Q8_0*.gguf",
+          "as": "encoder"
+        },
+        {
+          "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+          "file": "split_files/vae/wan_2.1_vae.safetensors",
+          "as": "vae"
+        }
+      ],
+      "vramGB": 8,
+      "ramGB": 32,
+      "folder": "video",
+      "uncensored": "no refusals (open base; limited NSFW training)"
+    },
+    {
+      "id": "video-wan22-t2v-14b",
+      "name": "Wan 2.2 14B text-to-video (very slow)",
+      "category": "video",
+      "tier": "max",
+      "rank": 3,
+      "sizeGB": 25.5,
+      "backend": "sd",
+      "i2v": false,
+      "sdArgs": [
+        "-M",
+        "vid_gen",
+        "--diffusion-model",
+        "{model}",
+        "--high-noise-diffusion-model",
+        "{model_high}",
+        "--t5xxl",
+        "{encoder}",
+        "--vae",
+        "{vae}",
+        "--cfg-scale",
+        "3.5",
+        "--high-noise-cfg-scale",
+        "3.5",
+        "--sampling-method",
+        "euler",
+        "--flow-shift",
+        "3.0",
+        "--offload-to-cpu",
+        "--diffusion-fa",
+        "--vae-tiling"
+      ],
+      "files": [
+        {
+          "repo": "QuantStack/Wan2.2-T2V-A14B-GGUF",
+          "pattern": "LowNoise/*Q4_K_M*.gguf",
+          "as": "model"
+        },
+        {
+          "repo": "QuantStack/Wan2.2-T2V-A14B-GGUF",
+          "pattern": "HighNoise/*Q4_K_M*.gguf",
+          "as": "model_high"
+        },
+        {
+          "repo": "city96/umt5-xxl-encoder-gguf",
+          "pattern": "*Q8_0*.gguf",
+          "as": "encoder"
+        },
+        {
+          "repo": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+          "file": "split_files/vae/wan_2.1_vae.safetensors",
+          "as": "vae"
+        }
+      ],
+      "vramGB": 8,
+      "ramGB": 32,
+      "folder": "video",
+      "uncensored": "no refusals (open base; limited NSFW training)"
+    }
+  ]
+}

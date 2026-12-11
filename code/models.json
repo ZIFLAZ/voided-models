@@ -1,0 +1,52 @@
+{
+  "folder": "code",
+  "title": "Code",
+  "models": [
+    {
+      "id": "code-qwen25-coder-7b",
+      "name": "Qwen2.5 Coder 7B abliterated (coding)",
+      "category": "chat",
+      "code": true,
+      "tier": "normal",
+      "rank": 0.5,
+      "sizeGB": 4.68,
+      "backend": "llama",
+      "vision": false,
+      "ctx": 16384,
+      "vramGB": 7,
+      "ramGB": 8,
+      "folder": "code",
+      "files": [
+        {
+          "repo": "bartowski/Qwen2.5-Coder-7B-Instruct-abliterated-GGUF",
+          "pattern": "*Q4_K_M.gguf",
+          "as": "model"
+        }
+      ],
+      "uncensored": "uncensored (abliterated)"
+    },
+    {
+      "id": "code-qwen25-coder-14b",
+      "name": "Qwen2.5 Coder 14B abliterated (coding, offloads)",
+      "category": "chat",
+      "code": true,
+      "tier": "high",
+      "rank": 0.6,
+      "sizeGB": 8.99,
+      "backend": "llama",
+      "vision": false,
+      "ctx": 12288,
+      "vramGB": 8,
+      "ramGB": 16,
+      "folder": "code",
+      "files": [
+        {
+          "repo": "bartowski/Qwen2.5-Coder-14B-Instruct-abliterated-GGUF",
+          "pattern": "*Q4_K_M.gguf",
+          "as": "model"
+        }
+      ],
+      "uncensored": "uncensored (abliterated)"
+    }
+  ]
+}

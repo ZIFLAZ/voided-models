@@ -1,0 +1,51 @@
+{
+  "folder": "segmentation",
+  "title": "Segmentation",
+  "models": [
+    {
+      "id": "segment-sam21",
+      "name": "SAM 2.1 large",
+      "category": "segment",
+      "tier": "low",
+      "rank": 1,
+      "sizeGB": 0.9,
+      "backend": "py",
+      "task": "segment_sam2",
+      "files": [
+        {
+          "repo": "facebook/sam2.1-hiera-large",
+          "pattern": "**",
+          "all": true,
+          "as": "dir"
+        }
+      ],
+      "vramGB": 3,
+      "ramGB": 8,
+      "folder": "segmentation",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    },
+    {
+      "id": "segment-sam3",
+      "name": "SAM 3 (segment by text, needs free HF access form + token)",
+      "category": "segment",
+      "tier": "high",
+      "rank": 2,
+      "sizeGB": 3.5,
+      "gated": true,
+      "backend": "py",
+      "task": "segment_sam3",
+      "files": [
+        {
+          "repo": "facebook/sam3",
+          "pattern": "**",
+          "all": true,
+          "as": "dir"
+        }
+      ],
+      "vramGB": 4,
+      "ramGB": 8,
+      "folder": "segmentation",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    }
+  ]
+}

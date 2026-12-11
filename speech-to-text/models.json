@@ -1,0 +1,46 @@
+{
+  "folder": "speech-to-text",
+  "title": "Speech to text",
+  "models": [
+    {
+      "id": "stt-whisper-turbo-q5",
+      "name": "Whisper large-v3 turbo (q5, small)",
+      "category": "stt",
+      "tier": "low",
+      "rank": 1,
+      "sizeGB": 0.57,
+      "backend": "whisper",
+      "files": [
+        {
+          "repo": "ggerganov/whisper.cpp",
+          "file": "ggml-large-v3-turbo-q5_0.bin",
+          "as": "model"
+        }
+      ],
+      "vramGB": 2,
+      "ramGB": 4,
+      "folder": "speech-to-text",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    },
+    {
+      "id": "stt-whisper-turbo",
+      "name": "Whisper large-v3 turbo (full)",
+      "category": "stt",
+      "tier": "normal",
+      "rank": 2,
+      "sizeGB": 1.62,
+      "backend": "whisper",
+      "files": [
+        {
+          "repo": "ggerganov/whisper.cpp",
+          "file": "ggml-large-v3-turbo.bin",
+          "as": "model"
+        }
+      ],
+      "vramGB": 3,
+      "ramGB": 6,
+      "folder": "speech-to-text",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    }
+  ]
+}

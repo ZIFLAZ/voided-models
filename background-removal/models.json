@@ -1,0 +1,28 @@
+{
+  "folder": "background-removal",
+  "title": "Background removal",
+  "models": [
+    {
+      "id": "bgremove-birefnet",
+      "name": "BiRefNet background removal",
+      "category": "bgremove",
+      "tier": "normal",
+      "rank": 1,
+      "sizeGB": 0.9,
+      "backend": "py",
+      "task": "bgremove_birefnet",
+      "files": [
+        {
+          "repo": "ZhengPeng7/BiRefNet",
+          "pattern": "**",
+          "all": true,
+          "as": "dir"
+        }
+      ],
+      "vramGB": 3,
+      "ramGB": 8,
+      "folder": "background-removal",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    }
+  ]
+}

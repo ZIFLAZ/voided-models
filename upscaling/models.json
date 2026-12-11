@@ -1,0 +1,27 @@
+{
+  "folder": "upscaling",
+  "title": "Upscaling",
+  "models": [
+    {
+      "id": "upscale-realesrgan",
+      "name": "Real-ESRGAN x4",
+      "category": "upscale",
+      "tier": "low",
+      "rank": 1,
+      "sizeGB": 0.07,
+      "backend": "py",
+      "task": "upscale",
+      "files": [
+        {
+          "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth",
+          "file": "RealESRGAN_x4plus.pth",
+          "as": "model"
+        }
+      ],
+      "vramGB": 2,
+      "ramGB": 6,
+      "folder": "upscaling",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "folder": "image-generation",
+  "title": "Image generation",
+  "models": [
+    {
+      "id": "image-zimage-turbo",
+      "name": "Z-Image Turbo + Heretic encoder",
+      "category": "image",
+      "tier": "low",
+      "rank": 1,
+      "sizeGB": 6.5,
+      "backend": "sd",
+      "edit": false,
+      "sdArgs": [
+        "--diffusion-model",
+        "{model}",
+        "--llm",
+        "{encoder}",
+        "--vae",
+        "{vae}",
+        "--cfg-scale",
+        "1.0",
+        "--steps",
+        "8",
+        "--offload-to-cpu",
+        "--diffusion-fa"
+      ],
+      "files": [
+        {
+          "repo": "unsloth/Z-Image-Turbo-GGUF",
+          "file": "z-image-turbo-Q4_K_M.gguf",
+          "as": "model"
+        },
+        {
+          "repo": "DreamFast/qwen3-4b-heretic",
+          "pattern": "*Q4_K_M*.gguf",
+          "as": "encoder"
+        },
+        {
+          "shared": "vae-flux1",
+          "as": "vae"
+        }
+      ],
+      "vramGB": 6,
+      "ramGB": 12,
+      "folder": "image-generation",
+      "uncensored": "uncensored (Heretic text encoder)"
+    },
+    {
+      "id": "image-flux3-klein",
+      "name": "FLUX 3 Image Klein + Heretic encoder (makes + edits images)",
+      "category": "image",
+      "tier": "normal",
+      "rank": 3,
+      "sizeGB": 7.5,
+      "backend": "sd",
+      "edit": true,
+      "sdArgs": [
+        "--diffusion-model",
+        "{model}",
+        "--llm",
+        "{encoder}",
+        "--llm_vision",
+        "{encoder_mmproj}",
+        "--vae",
+        "{vae}",
+        "--cfg-scale",
+        "1.0",
+        "--steps",
+        "16",
+        "--offload-to-cpu",
+        "--diffusion-fa"
+      ],
+      "files": [
+        {
+          "repo": "unsloth/flux-3-image-klein-GGUF",
+          "file": "flux-3-image-klein-Q4_K_M.gguf",
+          "as": "model"
+        },
+        {
+          "repo": "pottokao/FLUX.3-Klein-Text-Encoder-Heretic-DHQ-GGUF",
+          "file": "flux3-klein-te-heretic-dhq-Q4_K_M.gguf",
+          "as": "encoder"
+        },
+        {
+          "repo": "pottokao/FLUX.3-Klein-Text-Encoder-Heretic-DHQ-GGUF",
+          "file": "mmproj-flux3-klein-te-heretic-dhq-f16.gguf",
+          "as": "encoder_mmproj"
+        },
+        {
+          "repo": "black-forest-labs/flux-3-image-klein-comfy",
+          "pattern": "**/*vae*.safetensors",
+          "as": "vae"
+        }
+      ],
+      "vramGB": 8,
+      "ramGB": 16,
+      "folder": "image-generation",
+      "uncensored": "uncensored (Heretic text encoder)"
+    },
+    {
+      "id": "image-chroma1-hd",
+      "name": "Chroma1-HD (fully unfiltered base)",
+      "category": "image",
+      "tier": "normal",
+      "rank": 2,
+      "sizeGB": 9.3,
+      "backend": "sd",
+      "edit": false,
+      "sdArgs": [
+        "--diffusion-model",
+        "{model}",
+        "--t5xxl",
+        "{encoder}",
+        "--vae",
+        "{vae}",
+        "--cfg-scale",
+        "4.0",
+        "--steps",
+        "26",
+        "--chroma-disable-dit-mask",
+        "--offload-to-cpu",
+        "--diffusion-fa"
+      ],
+      "files": [
+        {
+          "repo": "silveroxides/Chroma1-HD-GGUF",
+          "file": "Chroma1-HD-Q4_K_M.gguf",
+          "as": "model"
+        },
+        {
+          "repo": "city96/t5-v1_1-xxl-encoder-gguf",
+          "pattern": "*Q5_K_M*.gguf",
+          "as": "encoder"
+        },
+        {
+          "shared": "vae-flux1",
+          "as": "vae"
+        }
+      ],
+      "vramGB": 8,
+      "ramGB": 16,
+      "folder": "image-generation",
+      "uncensored": "unfiltered base (trained without NSFW filter)"
+    }
+  ]
+}

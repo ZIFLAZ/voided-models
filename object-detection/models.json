@@ -1,0 +1,27 @@
+{
+  "folder": "object-detection",
+  "title": "Object detection",
+  "models": [
+    {
+      "id": "detect-yolo26m",
+      "name": "YOLO26 medium",
+      "category": "detect",
+      "tier": "low",
+      "rank": 1,
+      "sizeGB": 0.05,
+      "backend": "py",
+      "task": "detect_yolo",
+      "files": [
+        {
+          "repo": "Ultralytics/YOLO26",
+          "pattern": "*26m.pt",
+          "as": "model"
+        }
+      ],
+      "vramGB": 1,
+      "ramGB": 4,
+      "folder": "object-detection",
+      "uncensored": "n/a (tool model, nothing to refuse)"
+    }
+  ]
+}
