@@ -19,7 +19,7 @@
     "depth": "Depth estimation",
     "detect": "Object detection",
     "upscale": "Image upscaling",
-    "3d": "Image to 3D"
+    "3d": "Text or image to 3D"
   },
   "models": [
     {
@@ -791,7 +791,7 @@
     },
     {
       "id": "3d-trellis2",
-      "name": "TRELLIS.2 4B image-to-3D (experimental, may not fit 8 GB VRAM)",
+      "name": "TRELLIS.2 4B text or image to 3D (experimental, may not fit 8 GB VRAM)",
       "category": "3d",
       "tier": "max",
       "rank": 1,

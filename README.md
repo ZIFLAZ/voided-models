@@ -79,7 +79,7 @@ Everything, including models far too big for this PC to run well. Download only 
 | Chat + vision | Qwen4 35B-A3B abliterated (Huihui) - needs 48 GB+ RAM | 36.93 GB | 8 GB | 48 GB | uncensored (abliterated) |
 | Chat + vision | Gemma 4 31B Heretic - needs 32 GB+ RAM | 17.5 GB | 8 GB | 32 GB | uncensored (Heretic) |
 | Video generation | Wan 2.2 14B text-to-video (very slow) | 25.5 GB | 8 GB | 32 GB | no refusals (open base; limited NSFW training) |
-| Image to 3D | TRELLIS.2 4B image-to-3D (experimental, may not fit 8 GB VRAM) | 16.24 GB | 16 GB | 32 GB | n/a (tool model, nothing to refuse) |
+| Text or image to 3D | TRELLIS.2 4B text or image to 3D (experimental, may not fit 8 GB VRAM) | 16.24 GB | 16 GB | 32 GB | n/a (tool model, nothing to refuse) |
 
 ## What "uncensored" means here
 

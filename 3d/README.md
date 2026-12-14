@@ -1,12 +1,12 @@
 # 3D
 
-Image to 3D model (.glb).
+Text or image to 3D model (.glb). Text is drawn as a clean picture first, then turned into 3D.
 
-**Best per tier:** max: TRELLIS.2 4B image-to-3D (experimental, may not fit 8 GB VRAM)
+**Best per tier:** max: TRELLIS.2 4B text or image to 3D (experimental, may not fit 8 GB VRAM)
 
 | Tier | Model | Disk | VRAM | RAM | Uncensored | Import folder name | Download |
 |---|---|---|---|---|---|---|---|
-| max | TRELLIS.2 4B image-to-3D (experimental, may not fit 8 GB VRAM) | 16.24 GB | 16 GB | 32 GB | n/a (tool model, nothing to refuse) | `3d-trellis2` | [microsoft/TRELLIS.2-4B](https://huggingface.co/microsoft/TRELLIS.2-4B/tree/main) (whole repo) |
+| max | TRELLIS.2 4B text or image to 3D (experimental, may not fit 8 GB VRAM) | 16.24 GB | 16 GB | 32 GB | n/a (tool model, nothing to refuse) | `3d-trellis2` | [microsoft/TRELLIS.2-4B](https://huggingface.co/microsoft/TRELLIS.2-4B/tree/main) (whole repo) |
 
 VRAM = GPU memory for good speed. RAM = system memory needed. Models bigger than your VRAM still run, slower, by using RAM.
 
