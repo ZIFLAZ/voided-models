@@ -96,7 +96,8 @@
       "vramGB": 8,
       "ramGB": 16,
       "folder": "image-generation",
-      "uncensored": "uncensored (Heretic text encoder)"
+      "uncensored": "uncensored (Heretic text encoder)",
+      "sellLimit": true
     },
     {
       "id": "image-chroma1-hd",

@@ -44,7 +44,8 @@
       "vramGB": 2,
       "ramGB": 6,
       "folder": "depth",
-      "uncensored": "n/a (tool model, nothing to refuse)"
+      "uncensored": "n/a (tool model, nothing to refuse)",
+      "noSell": true
     }
   ]
 }

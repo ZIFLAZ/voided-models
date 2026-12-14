@@ -314,7 +314,8 @@
       "vramGB": 8,
       "ramGB": 16,
       "folder": "image-generation",
-      "uncensored": "uncensored (Heretic text encoder)"
+      "uncensored": "uncensored (Heretic text encoder)",
+      "sellLimit": true
     },
     {
       "id": "image-chroma1-hd",
@@ -798,7 +799,8 @@
       "vramGB": 2,
       "ramGB": 6,
       "folder": "depth",
-      "uncensored": "n/a (tool model, nothing to refuse)"
+      "uncensored": "n/a (tool model, nothing to refuse)",
+      "noSell": true
     },
     {
       "id": "detect-yolo26m",
