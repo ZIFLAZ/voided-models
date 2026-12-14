@@ -686,7 +686,8 @@
       "license": "CC BY-NC 4.0 (code MIT) + Apple ML Research License",
       "licenseNote": "Not for commercial use. The Apple part (it looks at the video) is licensed for research only. Not put into the friend ZIP: each person downloads it inside Voided.",
       "licenseUrl": "https://huggingface.co/hkchengrex/MMAudio",
-      "credit": "Ho Kei Cheng et al. (hkchengrex/MMAudio), Apple (DFN5B-CLIP), Vladimir Iashin (Synchformer), NVIDIA (BigVGAN)"
+      "credit": "Ho Kei Cheng et al. (hkchengrex/MMAudio), Apple (DFN5B-CLIP), Vladimir Iashin (Synchformer), NVIDIA (BigVGAN)",
+      "noSell": true
     },
     {
       "id": "segment-sam21",
