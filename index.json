@@ -53,6 +53,11 @@
       "count": 1
     },
     {
+      "folder": "foley",
+      "title": "Sound for videos",
+      "count": 1
+    },
+    {
       "folder": "segmentation",
       "title": "Segmentation",
       "count": 2

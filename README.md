@@ -15,6 +15,7 @@ Every copy of Voided reads `models.json` from this repo, so new models show up f
 - [Speech to text](speech-to-text/README.md) (2 models)
 - [Text to speech](text-to-speech/README.md) (2 models)
 - [Music / audio](music/README.md) (1 models)
+- [Sound for videos](foley/README.md) (1 models)
 - [Segmentation](segmentation/README.md) (2 models)
 - [Background removal](background-removal/README.md) (1 models)
 - [Depth estimation](depth/README.md) (2 models)
@@ -42,7 +43,7 @@ Light set. Fast, smaller models. Needs up to 7 GB VRAM and 12 GB RAM to run ever
 | Object detection | YOLO26 medium | 0.05 GB | 1 GB | 4 GB | n/a (tool model, nothing to refuse) |
 | Image upscaling | Real-ESRGAN x4 | 0.07 GB | 2 GB | 6 GB | n/a (tool model, nothing to refuse) |
 
-### Normal: +58.4 GB (total about 74 GB)
+### Normal: +69.1 GB (total about 85 GB)
 
 Recommended for 8 GB VRAM + 16 GB RAM (preinstalled). Needs up to 8 GB VRAM and 16 GB RAM to run every model well.
 
@@ -56,10 +57,11 @@ Recommended for 8 GB VRAM + 16 GB RAM (preinstalled). Needs up to 8 GB VRAM and 
 | Speech to text | Whisper large-v3 turbo (full) | 1.62 GB | 3 GB | 6 GB | n/a (tool model, nothing to refuse) |
 | Text to speech | Qwen3-TTS 1.7B (voice cloning) | 4.5 GB | 6 GB | 12 GB | n/a (tool model, nothing to refuse) |
 | Music / audio generation | ACE-Step 1.5 (songs with lyrics) | 9.0 GB | 6 GB | 16 GB | n/a (tool model, nothing to refuse) |
+| Sound for videos | MMAudio large v2 (sound for videos) | 10.73 GB | 5 GB | 10 GB | no filter (sound model) |
 | Background removal | BiRefNet background removal | 0.9 GB | 3 GB | 8 GB | n/a (tool model, nothing to refuse) |
 | Depth estimation | Depth Anything V2 Base | 0.4 GB | 2 GB | 6 GB | n/a (tool model, nothing to refuse) |
 
-### High: +55.7 GB (total about 130 GB)
+### High: +55.7 GB (total about 141 GB)
 
 Bigger models. Run slower with CPU offload. Needs up to 8 GB VRAM and 32 GB RAM to run every model well.
 
@@ -70,7 +72,7 @@ Bigger models. Run slower with CPU offload. Needs up to 8 GB VRAM and 32 GB RAM 
 | Text or image to video | Wan 2.2 14B text or image to video (text is drawn as a picture first; slow, 10+ min/clip) | 25.5 GB | 8 GB | 32 GB | no refusals (open base; limited NSFW training) |
 | Image segmentation | SAM 3 (segment by text, needs free HF access form + token) | 3.5 GB | 4 GB | 8 GB | n/a (tool model, nothing to refuse) |
 
-### Max: +96.2 GB (total about 226 GB)
+### Max: +96.2 GB (total about 237 GB)
 
 Everything, including models far too big for this PC to run well. Download only if you really want them. Needs up to 16 GB VRAM and 48 GB RAM to run every model well.
 

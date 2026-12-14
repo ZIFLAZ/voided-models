@@ -1,0 +1,57 @@
+{
+  "folder": "foley",
+  "title": "Sound for videos",
+  "models": [
+    {
+      "id": "foley-mmaudio",
+      "name": "MMAudio large v2 (sound for videos)",
+      "category": "foley",
+      "tier": "normal",
+      "rank": 1,
+      "sizeGB": 10.73,
+      "backend": "py",
+      "task": "foley_mmaudio",
+      "files": [
+        {
+          "repo": "hkchengrex/MMAudio",
+          "file": "weights/mmaudio_large_44k_v2.pth",
+          "as": "model"
+        },
+        {
+          "repo": "hkchengrex/MMAudio",
+          "file": "ext_weights/synchformer_state_dict.pth",
+          "as": "sync"
+        },
+        {
+          "repo": "hkchengrex/MMAudio",
+          "file": "ext_weights/v1-44.pth",
+          "as": "vae"
+        },
+        {
+          "repo": "apple/DFN5B-CLIP-ViT-H-14-384",
+          "file": "open_clip_pytorch_model.bin",
+          "as": "clip"
+        },
+        {
+          "repo": "nvidia/bigvgan_v2_44khz_128band_512x",
+          "file": "config.json",
+          "as": "vocoder_config"
+        },
+        {
+          "repo": "nvidia/bigvgan_v2_44khz_128band_512x",
+          "file": "bigvgan_generator.pt",
+          "as": "vocoder"
+        }
+      ],
+      "vramGB": 5,
+      "ramGB": 10,
+      "folder": "foley",
+      "uncensored": "no filter (sound model)",
+      "zip": false,
+      "license": "CC BY-NC 4.0 (code MIT) + Apple ML Research License",
+      "licenseNote": "Not for commercial use. The Apple part (it looks at the video) is licensed for research only. Not put into the friend ZIP: each person downloads it inside Voided.",
+      "licenseUrl": "https://huggingface.co/hkchengrex/MMAudio",
+      "credit": "Ho Kei Cheng et al. (hkchengrex/MMAudio), Apple (DFN5B-CLIP), Vladimir Iashin (Synchformer), NVIDIA (BigVGAN)"
+    }
+  ]
+}
