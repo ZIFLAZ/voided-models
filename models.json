@@ -10,7 +10,7 @@
     "chat": "Chat + vision",
     "embed": "Embeddings (document search)",
     "image": "Image generation + editing",
-    "video": "Video generation",
+    "video": "Text or image to video",
     "stt": "Speech to text",
     "tts": "Text to speech",
     "music": "Music / audio generation",
@@ -412,7 +412,7 @@
     },
     {
       "id": "video-wan22-i2v-14b",
-      "name": "Wan 2.2 14B image-to-video (slow, 10+ min/clip)",
+      "name": "Wan 2.2 14B text or image to video (text is drawn as a picture first; slow, 10+ min/clip)",
       "category": "video",
       "tier": "high",
       "rank": 2,
