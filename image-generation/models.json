@@ -88,8 +88,8 @@
           "as": "encoder_mmproj"
         },
         {
-          "repo": "black-forest-labs/flux-3-image-klein-comfy",
-          "pattern": "**/*vae*.safetensors",
+          "repo": "Comfy-Org/Flux-2-Klein-4B",
+          "file": "split_files/vae/flux2-vae.safetensors",
           "as": "vae"
         }
       ],
