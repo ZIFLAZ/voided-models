@@ -4,9 +4,19 @@ Run AI models locally on a Windows PC. Use the optional Android app to chat and 
 
 **[Download for Windows x64](https://github.com/ZIFLAZ/voided/releases/latest/download/Voided-Windows-x64.zip)** · **[Download the Android APK](https://github.com/ZIFLAZ/voided/releases/latest/download/Voided-Remote.apk)** · [Release notes and checksums](https://github.com/ZIFLAZ/voided/releases/latest)
 
+### Install Voided Remote on Android 8+
+
+[![Scan with your camera to download Voided Remote for Android](Voided-Remote-download.png)](https://github.com/ZIFLAZ/voided/releases/latest/download/Voided-Remote.apk)
+
+Scan with your **phone camera** to download the latest APK. You can also tap the image. Existing users of the original app need to install this update once. Future versions check GitHub on launch and ask before installing.
+
+### Connect to your PC
+
 1. Extract the Windows ZIP and follow `READ ME FIRST.txt`. The setup offers CPU and NVIDIA options. Download models separately in the app.
-2. For Android 8+, open **Settings → Phone & background** on the PC, enable phone access and scan the QR code in Voided Remote. Use the same Wi-Fi or connect both devices to Tailscale and select it before pairing.
-3. To finish jobs after closing the window, enable **Keep running when closed** and leave the PC awake.
+2. Open **Settings → Phone & background**. The first QR downloads the app. Enable **Allow phone access**, then select **Show pairing QR**. Scan this second code inside **Voided Remote**. Keep the pairing code private.
+3. Use the same trusted Wi-Fi, or connect both devices to Tailscale and select it on the PC before pairing. To finish jobs after closing the window, enable **Keep running when closed** and leave the PC awake.
+
+Use **Chats**, **Jobs** and **Settings** on your phone to switch conversations, track requests and choose a model and strength. You can dictate a draft or attach files. Desktop chat and job sharing and phone Agent access each have their own switch on the PC.
 
 ## Model catalog
 
