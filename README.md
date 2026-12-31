@@ -1,4 +1,14 @@
-# voided-models
+# `Voided`
+
+Run AI models locally on a Windows PC. Use the optional Android app to chat and generate pictures from your phone.
+
+**[Download for Windows x64](https://github.com/ZIFLAZ/voided/releases/latest/download/Voided-Windows-x64.zip)** · **[Download the Android APK](https://github.com/ZIFLAZ/voided/releases/latest/download/Voided-Remote.apk)** · [Release notes and checksums](https://github.com/ZIFLAZ/voided/releases/latest)
+
+1. Extract the Windows ZIP and follow `READ ME FIRST.txt`. The setup offers CPU and NVIDIA options. Download models separately in the app.
+2. For Android 8+, open **Settings → Phone & background** on the PC, enable phone access and scan the QR code in Voided Remote. Use the same Wi-Fi or connect both devices to Tailscale and select it before pairing.
+3. To finish jobs after closing the window, enable **Keep running when closed** and leave the PC awake.
+
+## Model catalog
 
 The shared model list for **Voided**, the offline, uncensored AI app by [@ZIFLAZ on TikTok](https://www.tiktok.com/@ziflaz).
 Every copy of Voided reads `models.json` from this repo, so new models show up for everyone.
